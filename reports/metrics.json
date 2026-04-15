@@ -1,0 +1,246 @@
+{
+  "primary_no_leakage": {
+    "description": "Primary disease-status model. It excludes PatientID, TreatmentResponse, and SmokingStatus to avoid target leakage.",
+    "features": [
+      "Age",
+      "Gene_X_Expression",
+      "Gene_Y_Expression",
+      "Gender"
+    ],
+    "baseline": {
+      "model": "LogisticRegression",
+      "cv": {
+        "accuracy": 0.9630000000000001,
+        "balanced_accuracy": 0.9653119602763385,
+        "macro_f1": 0.7841535938260009,
+        "weighted_f1": 0.9699197037583023,
+        "accuracy_std": 0.019131126469708975,
+        "balanced_accuracy_std": 0.04878430529213078,
+        "macro_f1_std": 0.10176676899831331,
+        "weighted_f1_std": 0.014095554005966496
+      }
+    },
+    "selected_model": {
+      "model": "CatBoostClassifier",
+      "cv": {
+        "accuracy": 0.998,
+        "balanced_accuracy": 0.9774305555555556,
+        "macro_f1": 0.9789129295668856,
+        "weighted_f1": 0.9979555420621908,
+        "accuracy_std": 0.00244948974278318,
+        "balanced_accuracy_std": 0.04427593924804191,
+        "macro_f1_std": 0.02747244083346226,
+        "weighted_f1_std": 0.002515591943656312
+      },
+      "holdout": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "classification_report": {
+          "0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 192.0
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 200.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 200.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            192,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          0,
+          1,
+          2
+        ]
+      },
+      "permutation_importance": [
+        {
+          "feature": "Gene_X_Expression",
+          "mean_balanced_accuracy_drop": 0.6111979166666666,
+          "std": 0.07336065842909578
+        },
+        {
+          "feature": "Age",
+          "mean_balanced_accuracy_drop": 0.14071180555555557,
+          "std": 0.06806900687289928
+        },
+        {
+          "feature": "Gene_Y_Expression",
+          "mean_balanced_accuracy_drop": 0.008420138888888895,
+          "std": 0.0249739145835364
+        },
+        {
+          "feature": "Gender",
+          "mean_balanced_accuracy_drop": 0.0,
+          "std": 0.0
+        }
+      ],
+      "saved_model": "/mnt/d/rna/gene/models/primary_no_leakage_model.joblib"
+    }
+  },
+  "leakage_demo_with_smoking": {
+    "description": "Diagnostic experiment. It includes SmokingStatus to demonstrate why leakage checks are necessary.",
+    "features": [
+      "Age",
+      "Gene_X_Expression",
+      "Gene_Y_Expression",
+      "Gender",
+      "SmokingStatus"
+    ],
+    "baseline": {
+      "model": "LogisticRegression",
+      "cv": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "accuracy_std": 0.0,
+        "balanced_accuracy_std": 0.0,
+        "macro_f1_std": 0.0,
+        "weighted_f1_std": 0.0
+      }
+    },
+    "selected_model": {
+      "model": "CatBoostClassifier",
+      "cv": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "accuracy_std": 0.0,
+        "balanced_accuracy_std": 0.0,
+        "macro_f1_std": 0.0,
+        "weighted_f1_std": 0.0
+      },
+      "holdout": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "classification_report": {
+          "0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 192.0
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 200.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 200.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            192,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "labels": [
+          0,
+          1,
+          2
+        ]
+      },
+      "permutation_importance": [
+        {
+          "feature": "SmokingStatus",
+          "mean_balanced_accuracy_drop": 0.6717013888888889,
+          "std": 0.025414318539074682
+        },
+        {
+          "feature": "Age",
+          "mean_balanced_accuracy_drop": 0.0,
+          "std": 0.0
+        },
+        {
+          "feature": "Gene_X_Expression",
+          "mean_balanced_accuracy_drop": 0.0,
+          "std": 0.0
+        },
+        {
+          "feature": "Gene_Y_Expression",
+          "mean_balanced_accuracy_drop": 0.0,
+          "std": 0.0
+        },
+        {
+          "feature": "Gender",
+          "mean_balanced_accuracy_drop": 0.0,
+          "std": 0.0
+        }
+      ],
+      "saved_model": "/mnt/d/rna/gene/models/leakage_demo_with_smoking_model.joblib"
+    }
+  }
+}

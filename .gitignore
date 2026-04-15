@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.venv/
+venv/
+env/
+
+.ipynb_checkpoints/
+
+Gene Expression Analysis and Disease Relationship.csv
+models/*.joblib
+
+*.log

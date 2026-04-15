@@ -1,0 +1,6 @@
+feature,mean_balanced_accuracy_drop,std
+SmokingStatus,0.6717013888888889,0.025414318539074682
+Age,0.0,0.0
+Gene_X_Expression,0.0,0.0
+Gene_Y_Expression,0.0,0.0
+Gender,0.0,0.0

@@ -1,0 +1,35 @@
+{
+  "rows": 1000,
+  "columns": [
+    "PatientID",
+    "Age",
+    "Gender",
+    "Gene_X_Expression",
+    "Gene_Y_Expression",
+    "SmokingStatus",
+    "DiseaseStatus",
+    "TreatmentResponse"
+  ],
+  "missing_values": {
+    "PatientID": 0,
+    "Age": 0,
+    "Gender": 0,
+    "Gene_X_Expression": 0,
+    "Gene_Y_Expression": 0,
+    "SmokingStatus": 0,
+    "DiseaseStatus": 0,
+    "TreatmentResponse": 0
+  },
+  "target_distribution": {
+    "0": 962,
+    "1": 18,
+    "2": 20
+  },
+  "treatment_response_equals_2_minus_disease_status": true,
+  "smoking_status_equals_disease_status": true,
+  "notes": [
+    "PatientID is an identifier and must not be used as a predictive feature.",
+    "TreatmentResponse is deterministically derived from DiseaseStatus in this dataset.",
+    "SmokingStatus is identical to DiseaseStatus in this dataset, so it behaves as leakage for disease prediction."
+  ]
+}
